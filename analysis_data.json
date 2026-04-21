@@ -1,0 +1,910 @@
+{
+  "meta": {
+    "total_responses": 60,
+    "collection_period": "8 Apr 2026 \u2013 11 Apr 2026",
+    "team": [
+      {
+        "name": "Om Parekh",
+        "roll": "E031"
+      },
+      {
+        "name": "Madhav Mehta",
+        "roll": "E057"
+      },
+      {
+        "name": "Aarav Shah",
+        "roll": "E056"
+      }
+    ]
+  },
+  "demographics": {
+    "age": {
+      "18-24": 38,
+      "45+": 10,
+      "25-34": 9,
+      "35-44": 3
+    },
+    "gender": {
+      "Male": 46,
+      "Female": 14
+    },
+    "occupation": {
+      "Student": 30,
+      "Working professional": 28,
+      "Freelancer": 1,
+      "Other": 1
+    },
+    "field": {
+      "Engineering / Technology": 53,
+      "Business / Management": 6,
+      "Science / Research": 1
+    },
+    "ai_course": {
+      "No": 31,
+      "Yes": 26,
+      "Currently doing one": 3
+    }
+  },
+  "ai_usage": {
+    "daily_usage": {
+      "Less than 30 min": 7,
+      "30 min \u2013 1 hr": 11,
+      "1 \u2013 2 hrs": 14,
+      "2 \u2013 4 hrs": 15,
+      "More than 4 hrs": 13
+    },
+    "tool_popularity": {
+      "ChatGPT": 47,
+      "Gemini": 47,
+      "Claude": 36,
+      "Perplexity": 9,
+      "Copilot": 6,
+      "Midjourney": 1
+    },
+    "familiarity": {
+      "Less than 6 months": 7,
+      "6\u201312 months": 16,
+      "1\u20132 years": 15,
+      "More than 2 years": 22
+    },
+    "avg_documents": 3.58,
+    "avg_problem_solve": 3.43,
+    "avg_creative": 3.27,
+    "avg_tools_used": 2.43
+  },
+  "creativity": {
+    "avg_before": 6.68,
+    "avg_now": 7.1,
+    "avg_change": 0.42,
+    "pct_increase": 56.7,
+    "pct_decrease": 30.0,
+    "pct_nochange": 13.3,
+    "scatter": [
+      {
+        "id": 1,
+        "before": 9,
+        "after": 7
+      },
+      {
+        "id": 2,
+        "before": 9,
+        "after": 7
+      },
+      {
+        "id": 3,
+        "before": 3,
+        "after": 7
+      },
+      {
+        "id": 4,
+        "before": 5,
+        "after": 7
+      },
+      {
+        "id": 5,
+        "before": 8,
+        "after": 5
+      },
+      {
+        "id": 6,
+        "before": 9,
+        "after": 5
+      },
+      {
+        "id": 7,
+        "before": 6,
+        "after": 9
+      },
+      {
+        "id": 8,
+        "before": 8,
+        "after": 5
+      },
+      {
+        "id": 9,
+        "before": 5,
+        "after": 8
+      },
+      {
+        "id": 10,
+        "before": 8,
+        "after": 5
+      },
+      {
+        "id": 11,
+        "before": 6,
+        "after": 5
+      },
+      {
+        "id": 12,
+        "before": 6,
+        "after": 9
+      },
+      {
+        "id": 13,
+        "before": 6,
+        "after": 9
+      },
+      {
+        "id": 14,
+        "before": 8,
+        "after": 8
+      },
+      {
+        "id": 15,
+        "before": 7,
+        "after": 7
+      },
+      {
+        "id": 16,
+        "before": 10,
+        "after": 10
+      },
+      {
+        "id": 17,
+        "before": 4,
+        "after": 7
+      },
+      {
+        "id": 18,
+        "before": 7,
+        "after": 8
+      },
+      {
+        "id": 19,
+        "before": 8,
+        "after": 4
+      },
+      {
+        "id": 20,
+        "before": 3,
+        "after": 4
+      },
+      {
+        "id": 21,
+        "before": 4,
+        "after": 4
+      },
+      {
+        "id": 22,
+        "before": 4,
+        "after": 7
+      },
+      {
+        "id": 23,
+        "before": 8,
+        "after": 9
+      },
+      {
+        "id": 24,
+        "before": 8,
+        "after": 5
+      },
+      {
+        "id": 25,
+        "before": 10,
+        "after": 7
+      },
+      {
+        "id": 26,
+        "before": 5,
+        "after": 7
+      },
+      {
+        "id": 27,
+        "before": 7,
+        "after": 8
+      },
+      {
+        "id": 28,
+        "before": 4,
+        "after": 7
+      },
+      {
+        "id": 29,
+        "before": 7,
+        "after": 10
+      },
+      {
+        "id": 30,
+        "before": 7,
+        "after": 5
+      },
+      {
+        "id": 31,
+        "before": 7,
+        "after": 8
+      },
+      {
+        "id": 32,
+        "before": 6,
+        "after": 8
+      },
+      {
+        "id": 33,
+        "before": 10,
+        "after": 10
+      },
+      {
+        "id": 34,
+        "before": 3,
+        "after": 4
+      },
+      {
+        "id": 35,
+        "before": 6,
+        "after": 7
+      },
+      {
+        "id": 36,
+        "before": 3,
+        "after": 8
+      },
+      {
+        "id": 37,
+        "before": 6,
+        "after": 9
+      },
+      {
+        "id": 38,
+        "before": 7,
+        "after": 10
+      },
+      {
+        "id": 39,
+        "before": 7,
+        "after": 9
+      },
+      {
+        "id": 40,
+        "before": 9,
+        "after": 8
+      },
+      {
+        "id": 41,
+        "before": 9,
+        "after": 9
+      },
+      {
+        "id": 42,
+        "before": 2,
+        "after": 6
+      },
+      {
+        "id": 43,
+        "before": 6,
+        "after": 7
+      },
+      {
+        "id": 44,
+        "before": 6,
+        "after": 8
+      },
+      {
+        "id": 45,
+        "before": 8,
+        "after": 9
+      },
+      {
+        "id": 46,
+        "before": 8,
+        "after": 8
+      },
+      {
+        "id": 47,
+        "before": 8,
+        "after": 6
+      },
+      {
+        "id": 48,
+        "before": 10,
+        "after": 4
+      },
+      {
+        "id": 49,
+        "before": 10,
+        "after": 6
+      },
+      {
+        "id": 50,
+        "before": 7,
+        "after": 8
+      },
+      {
+        "id": 51,
+        "before": 4,
+        "after": 10
+      },
+      {
+        "id": 52,
+        "before": 6,
+        "after": 8
+      },
+      {
+        "id": 53,
+        "before": 8,
+        "after": 2
+      },
+      {
+        "id": 54,
+        "before": 6,
+        "after": 8
+      },
+      {
+        "id": 55,
+        "before": 3,
+        "after": 3
+      },
+      {
+        "id": 56,
+        "before": 7,
+        "after": 5
+      },
+      {
+        "id": 57,
+        "before": 8,
+        "after": 9
+      },
+      {
+        "id": 58,
+        "before": 8,
+        "after": 7
+      },
+      {
+        "id": 59,
+        "before": 7,
+        "after": 8
+      },
+      {
+        "id": 60,
+        "before": 7,
+        "after": 9
+      }
+    ],
+    "paired_ttest": {
+      "t": -1.2325,
+      "p": 0.2227,
+      "significant": false
+    },
+    "wilcoxon": {
+      "stat": 554.0,
+      "p": 0.2153,
+      "significant": false
+    }
+  },
+  "dependency": {
+    "distribution": {
+      "Yes, slightly": 36,
+      "Yes, significantly": 22,
+      "No change": 2
+    },
+    "pct_some": 96.7,
+    "avg_score": 1.33,
+    "creative_decline": {
+      "Agree": 24,
+      "Neutral": 18,
+      "Disagree": 8,
+      "Strongly disagree": 6,
+      "Strongly agree": 4
+    },
+    "thinking_decline": {
+      "Agree": 26,
+      "Neutral": 18,
+      "Disagree": 6,
+      "Strongly agree": 5,
+      "Strongly disagree": 5
+    },
+    "occ_dep_crosstab": {
+      "Freelancer": {
+        "Yes, slightly": 1
+      },
+      "Other": {
+        "Yes, significantly": 1
+      },
+      "Student": {
+        "Yes, slightly": 20,
+        "Yes, significantly": 9,
+        "No change": 1
+      },
+      "Working professional": {
+        "Yes, slightly": 15,
+        "Yes, significantly": 12,
+        "No change": 1
+      }
+    }
+  },
+  "statistical_tests": {
+    "pearson_usage_creativity_change": {
+      "r": 0.066,
+      "p": 0.6178,
+      "significant": false
+    },
+    "pearson_dep_creativity_change": {
+      "r": -0.088,
+      "p": 0.5058,
+      "significant": false
+    },
+    "pearson_trust_probsolve": {
+      "r": -0.098,
+      "p": 0.4541,
+      "significant": false
+    },
+    "pearson_tools_trust": {
+      "r": 0.068,
+      "p": 0.6075,
+      "significant": false
+    },
+    "spearman_usage_dep": {
+      "rho": 0.426,
+      "p": 0.0007,
+      "significant": true
+    },
+    "chi2_occupation_dep": {
+      "chi2": 3.4701,
+      "p": 0.7479,
+      "dof": 6,
+      "significant": false
+    },
+    "chi2_gender_dep": {
+      "chi2": 1.7984,
+      "p": 0.4069,
+      "dof": 2,
+      "significant": false
+    },
+    "anova_age_creativity": {
+      "f": 1.9624,
+      "p": 0.1301,
+      "significant": false,
+      "group_means": {
+        "18-24": 0.47,
+        "25-34": -1.22,
+        "35-44": 0.67,
+        "45+": 1.6
+      }
+    }
+  },
+  "regression": {
+    "multiple": {
+      "r2": 0.195,
+      "r2_pct": 19.5,
+      "coefficients": {
+        "usage_num": 0.1865,
+        "AI_Documents": -0.1879,
+        "AI_ProbSolve": 0.3855,
+        "AI_Creative": 0.3952,
+        "AI_Trust": -0.0574
+      },
+      "intercept": 4.6932
+    },
+    "simple_usage_dep": {
+      "slope": 0.1737,
+      "intercept": 0.7661,
+      "r2": 0.177,
+      "scatter": [
+        {
+          "x": 5,
+          "y": 1.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 2.0
+        },
+        {
+          "x": 4,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 2.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 2.0
+        },
+        {
+          "x": 3,
+          "y": 2.0
+        },
+        {
+          "x": 4,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 1.0
+        },
+        {
+          "x": 1,
+          "y": 1.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 2,
+          "y": 0.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        },
+        {
+          "x": 1,
+          "y": 2.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 1.0
+        },
+        {
+          "x": 3,
+          "y": 2.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 3,
+          "y": 2.0
+        },
+        {
+          "x": 1,
+          "y": 2.0
+        },
+        {
+          "x": 1,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 1.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 1.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        },
+        {
+          "x": 1,
+          "y": 0.0
+        },
+        {
+          "x": 2,
+          "y": 2.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 2.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 2.0
+        },
+        {
+          "x": 4,
+          "y": 1.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 1.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        },
+        {
+          "x": 4,
+          "y": 1.0
+        },
+        {
+          "x": 1,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        },
+        {
+          "x": 2,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 2.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 1,
+          "y": 1.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 1.0
+        },
+        {
+          "x": 4,
+          "y": 2.0
+        },
+        {
+          "x": 3,
+          "y": 1.0
+        },
+        {
+          "x": 5,
+          "y": 2.0
+        }
+      ]
+    }
+  },
+  "descriptive_stats": {
+    "AI_Documents": {
+      "mean": 3.58,
+      "std": 1.14,
+      "min": 1,
+      "max": 5,
+      "median": 4.0
+    },
+    "AI_ProbSolve": {
+      "mean": 3.43,
+      "std": 1.03,
+      "min": 1,
+      "max": 5,
+      "median": 4.0
+    },
+    "AI_Creative": {
+      "mean": 3.27,
+      "std": 1.36,
+      "min": 1,
+      "max": 5,
+      "median": 3.0
+    },
+    "Creative_Before": {
+      "mean": 6.68,
+      "std": 2.04,
+      "min": 2,
+      "max": 10,
+      "median": 7.0
+    },
+    "Creative_Now": {
+      "mean": 7.1,
+      "std": 1.93,
+      "min": 2,
+      "max": 10,
+      "median": 7.0
+    },
+    "ProbSolve_WithoutAI": {
+      "mean": 3.17,
+      "std": 0.96,
+      "min": 1,
+      "max": 5,
+      "median": 3.0
+    },
+    "AI_Trust": {
+      "mean": 2.5,
+      "std": 1.26,
+      "min": 1,
+      "max": 5,
+      "median": 2.0
+    }
+  },
+  "correlation_matrix": {
+    "AI_Documents": {
+      "AI_Documents": 1.0,
+      "AI_ProbSolve": 0.387,
+      "AI_Creative": 0.378,
+      "Creative_Before": 0.373,
+      "Creative_Now": 0.12,
+      "ProbSolve_WithoutAI": -0.137,
+      "AI_Trust": 0.243,
+      "usage_num": 0.427,
+      "dep_score": 0.421
+    },
+    "AI_ProbSolve": {
+      "AI_Documents": 0.387,
+      "AI_ProbSolve": 1.0,
+      "AI_Creative": 0.386,
+      "Creative_Before": 0.179,
+      "Creative_Now": 0.31,
+      "ProbSolve_WithoutAI": -0.108,
+      "AI_Trust": 0.105,
+      "usage_num": 0.339,
+      "dep_score": 0.374
+    },
+    "AI_Creative": {
+      "AI_Documents": 0.378,
+      "AI_ProbSolve": 0.386,
+      "AI_Creative": 1.0,
+      "Creative_Before": 0.037,
+      "Creative_Now": 0.376,
+      "ProbSolve_WithoutAI": 0.147,
+      "AI_Trust": -0.049,
+      "usage_num": 0.452,
+      "dep_score": 0.245
+    },
+    "Creative_Before": {
+      "AI_Documents": 0.373,
+      "AI_ProbSolve": 0.179,
+      "AI_Creative": 0.037,
+      "Creative_Before": 1.0,
+      "Creative_Now": 0.129,
+      "ProbSolve_WithoutAI": 0.027,
+      "AI_Trust": 0.07,
+      "usage_num": 0.184,
+      "dep_score": 0.082
+    },
+    "Creative_Now": {
+      "AI_Documents": 0.12,
+      "AI_ProbSolve": 0.31,
+      "AI_Creative": 0.376,
+      "Creative_Before": 0.129,
+      "Creative_Now": 1.0,
+      "ProbSolve_WithoutAI": 0.247,
+      "AI_Trust": -0.084,
+      "usage_num": 0.284,
+      "dep_score": -0.032
+    },
+    "ProbSolve_WithoutAI": {
+      "AI_Documents": -0.137,
+      "AI_ProbSolve": -0.108,
+      "AI_Creative": 0.147,
+      "Creative_Before": 0.027,
+      "Creative_Now": 0.247,
+      "ProbSolve_WithoutAI": 1.0,
+      "AI_Trust": -0.098,
+      "usage_num": 0.058,
+      "dep_score": -0.141
+    },
+    "AI_Trust": {
+      "AI_Documents": 0.243,
+      "AI_ProbSolve": 0.105,
+      "AI_Creative": -0.049,
+      "Creative_Before": 0.07,
+      "Creative_Now": -0.084,
+      "ProbSolve_WithoutAI": -0.098,
+      "AI_Trust": 1.0,
+      "usage_num": -0.216,
+      "dep_score": 0.025
+    },
+    "usage_num": {
+      "AI_Documents": 0.427,
+      "AI_ProbSolve": 0.339,
+      "AI_Creative": 0.452,
+      "Creative_Before": 0.184,
+      "Creative_Now": 0.284,
+      "ProbSolve_WithoutAI": 0.058,
+      "AI_Trust": -0.216,
+      "usage_num": 1.0,
+      "dep_score": 0.421
+    },
+    "dep_score": {
+      "AI_Documents": 0.421,
+      "AI_ProbSolve": 0.374,
+      "AI_Creative": 0.245,
+      "Creative_Before": 0.082,
+      "Creative_Now": -0.032,
+      "ProbSolve_WithoutAI": -0.141,
+      "AI_Trust": 0.025,
+      "usage_num": 0.421,
+      "dep_score": 1.0
+    }
+  },
+  "correlation_vars": [
+    "AI_Documents",
+    "AI_ProbSolve",
+    "AI_Creative",
+    "Creative_Before",
+    "Creative_Now",
+    "ProbSolve_WithoutAI",
+    "AI_Trust",
+    "usage_num",
+    "dep_score"
+  ]
+}

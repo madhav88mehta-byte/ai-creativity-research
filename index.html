@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Dependency & Human Creativity – Research Study</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #f7f5f2;
+    --surface: #ffffff;
+    --border: #e8e3dc;
+    --text: #1a1814;
+    --muted: #6b6560;
+    --accent: #2d5a3d;
+    --accent2: #c17d3c;
+    --accent3: #3b4e7a;
+    --tag-bg: #eef4f0;
+    --tag-text: #2d5a3d;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 40px;
+    display: flex; align-items: center; gap: 0;
+    height: 54px;
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px; color: var(--text);
+    margin-right: auto;
+    letter-spacing: 0.01em;
+  }
+  .nav-tabs { display: flex; gap: 2px; }
+  .nav-tab {
+    padding: 6px 16px;
+    border: none; background: none;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    color: var(--muted); cursor: pointer; border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .nav-tab:hover { background: var(--tag-bg); color: var(--accent); }
+  .nav-tab.active { background: var(--accent); color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 40px 48px;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--tag-bg); color: var(--tag-text);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.2; color: var(--text);
+    margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    color: var(--muted); font-size: 15px; max-width: 600px;
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 24px;
+  }
+  .hstat {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .hstat-num {
+    font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--accent);
+  }
+  .hstat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .team-row {
+    margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);
+    display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .member {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .member-dot {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+  }
+  .member-name { font-size: 13px; font-weight: 500; }
+  .member-roll { font-size: 11px; color: var(--muted); }
+
+  /* ── LAYOUT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 40px; }
+
+  /* ── SECTION HEADING ── */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; margin-bottom: 6px;
+  }
+  .section-desc { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .span-2 { grid-column: span 2; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 13px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--muted); margin-bottom: 16px;
+  }
+
+  /* ── STAT CARD ── */
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+  .stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; line-height: 1;
+    color: var(--accent);
+  }
+  .stat-val.amber { color: var(--accent2); }
+  .stat-val.blue  { color: var(--accent3); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .stat-sub   { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── CHART CONTAINER ── */
+  .chart-wrap { position: relative; }
+  .chart-wrap canvas { width: 100% !important; }
+
+  /* ── FINDING PILL ── */
+  .finding {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .finding:last-child { border-bottom: none; padding-bottom: 0; }
+  .finding-icon {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; margin-top: 1px;
+  }
+  .fi-green { background: #e6f4eb; color: var(--accent); }
+  .fi-amber { background: #fdf0e0; color: var(--accent2); }
+  .fi-blue  { background: #e8ecf6; color: var(--accent3); }
+
+  /* ── TEST ROW ── */
+  .test-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .test-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .test-name { font-size: 13px; font-weight: 500; flex: 1; }
+  .test-values { font-size: 12px; color: var(--muted); flex: 1; text-align: right; }
+  .badge {
+    padding: 3px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .badge-sig   { background: #e6f4eb; color: #1f7a40; }
+  .badge-nosig { background: #f5f5f5; color: #888; }
+
+  /* ── TABLE ── */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tbl th {
+    text-align: left; padding: 10px 12px;
+    background: var(--bg); font-weight: 600; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .tbl td {
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:hover td { background: var(--bg); }
+
+  /* ── HEATMAP ── */
+  .heatmap { width: 100%; font-size: 11px; border-collapse: collapse; }
+  .heatmap th, .heatmap td {
+    padding: 5px 6px; text-align: center; border: 1px solid var(--border);
+    min-width: 48px;
+  }
+  .heatmap th { background: var(--bg); font-weight: 600; }
+
+  /* ── BAR CHART (CSS) ── */
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-label { font-size: 12px; width: 130px; flex-shrink: 0; color: var(--text); }
+  .bar-track { flex: 1; height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+  .bar-fill   { height: 100%; border-radius: 5px; background: var(--accent); transition: width 0.8s ease; }
+  .bar-val    { font-size: 12px; color: var(--muted); width: 28px; text-align: right; }
+
+  /* ── INSIGHT BOXES ── */
+  .insight-box {
+    background: #f0f7f2; border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .insight-box.amber { background: #fdf5eb; border-left-color: var(--accent2); }
+  .insight-box.blue  { background: #edf0f9; border-left-color: var(--accent3); }
+
+  /* ── DATASET PAGE ── */
+  .ds-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .ds-chip {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 10px; font-size: 12px; color: var(--text);
+  }
+
+  @media(max-width:768px) {
+    nav { padding: 0 16px; }
+    .hero { padding: 32px 16px; }
+    .container { padding: 24px 16px; }
+    .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr; }
+    .span-2 { grid-column: span 1; }
+    .nav-tabs { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav>
+  <span class="nav-brand">AI × Creativity Research</span>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('overview')">Overview</button>
+    <button class="nav-tab" onclick="showPage('demographics')">Demographics</button>
+    <button class="nav-tab" onclick="showPage('creativity')">Creativity</button>
+    <button class="nav-tab" onclick="showPage('dependency')">Dependency</button>
+    <button class="nav-tab" onclick="showPage('statistics')">Statistics</button>
+    <button class="nav-tab" onclick="showPage('dataset')">Dataset</button>
+  </div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Survey-Based Research · NMIMS 2026</span>
+    <h1>AI Dependency &amp; <em>Human Creativity</em></h1>
+    <p class="hero-sub">A quantitative study examining how daily AI tool usage affects creative ability, cognitive dependence, and problem-solving confidence among students and professionals.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num">60</span><span class="hstat-label">Respondents</span></div>
+      <div class="hstat"><span class="hstat-num">22</span><span class="hstat-label">Variables</span></div>
+      <div class="hstat"><span class="hstat-num">8</span><span class="hstat-label">Statistical Tests</span></div>
+      <div class="hstat"><span class="hstat-num">4</span><span class="hstat-label">Days</span></div>
+    </div>
+    <div class="team-row">
+      <div class="member">
+        <div class="member-dot">OP</div>
+        <div><div class="member-name">Om Parekh</div><div class="member-roll">E031</div></div>
+      </div>
+      <div class="member">
+        <div class="member-dot">MM</div>
+        <div><div class="member-name">Madhav Mehta</div><div class="member-roll">E057</div></div>
+      </div>
+      <div class="member">
+        <div class="member-dot">AS</div>
+        <div><div class="member-name">Aarav Shah</div><div class="member-roll">E056</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 1 – OVERVIEW
+════════════════════════════════════════════════════════════ -->
+<div id="page-overview" class="page active">
+<div class="container">
+
+  <div class="grid-4" style="margin-bottom:28px">
+    <div class="stat-card">
+      <div class="stat-val">96.7%</div>
+      <div class="stat-label">Report AI Creative Dependency</div>
+      <div class="stat-sub">56 of 60 respondents</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val amber">+0.42</div>
+      <div class="stat-label">Avg Creativity Score Change</div>
+      <div class="stat-sub">Before vs After AI adoption</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val blue">ρ = 0.426</div>
+      <div class="stat-label">Usage → Dependency (Spearman)</div>
+      <div class="stat-sub">p = 0.0007 ✓ Significant</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">19.5%</div>
+      <div class="stat-label">Variance Explained (Regression)</div>
+      <div class="stat-sub">Multiple linear R² = 0.195</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <div class="card-title">AI Tool Popularity (n=60)</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="toolChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Daily AI Usage Distribution</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="usageChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <div class="card-title">Key Findings</div>
+      <div class="finding"><div class="finding-icon fi-green">↑</div><div>Creativity scores rose on average from <strong>6.68 → 7.10</strong> (Δ +0.42) after AI adoption, though the change is not statistically significant (p = 0.22).</div></div>
+      <div class="finding"><div class="finding-icon fi-amber">!</div><div><strong>96.7%</strong> of respondents acknowledge some level of creative dependency on AI — 36.7% "slightly", 36.7% "significantly".</div></div>
+      <div class="finding"><div class="finding-icon fi-blue">~</div><div>Spearman rank correlation confirms a <strong>moderate positive link</strong> between daily AI usage and dependency score (ρ = 0.426, p &lt; 0.001).</div></div>
+      <div class="finding"><div class="finding-icon fi-green">r</div><div>AI_Creative use and AI_ProbSolve both positively predict current creativity in the multiple regression model (coefficients: +0.40, +0.39 respectively).</div></div>
+      <div class="finding"><div class="finding-icon fi-amber">≈</div><div>Older users (45+) show the highest average creativity improvement (+1.6), while 25–34 year-olds show a slight decline (−1.22).</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Creativity Change: Before vs After AI</div>
+      <div class="chart-wrap" style="height:250px">
+        <canvas id="beforeAfterChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">AI Dependency Breakdown</div>
+    <div style="display:flex; gap:40px; flex-wrap:wrap; align-items:center; padding:8px 0">
+      <div style="flex:1; min-width:240px">
+        <div class="chart-wrap" style="height:200px"><canvas id="depDonut"></canvas></div>
+      </div>
+      <div style="flex:2; min-width:280px">
+        <div class="insight-box">
+          <strong>Yes, Slightly (60%)</strong> — Majority of respondents feel moderately dependent on AI for creative tasks but still retain independent ability.
+        </div>
+        <div class="insight-box amber">
+          <strong>Yes, Significantly (36.7%)</strong> — Over a third report heavy reliance, raising concerns about long-term erosion of autonomous creativity.
+        </div>
+        <div class="insight-box blue">
+          <strong>No Change (3.3%)</strong> — Very few respondents report no shift in their creative independence, suggesting AI's reach is near-universal.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 2 – DEMOGRAPHICS
+════════════════════════════════════════════════════════════ -->
+<div id="page-demographics" class="page">
+<div class="container">
+
+  <div class="section-title">Survey Demographics</div>
+  <p class="section-desc">Profile of 60 respondents collected 8–11 April 2026</p>
+
+  <div class="grid-3" style="margin-bottom:28px">
+    <div class="card">
+      <div class="card-title">Age Group</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="ageChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Gender</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="genderChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Occupation</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="occChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <div class="card-title">Field of Study / Work</div>
+      <div id="fieldBars"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">AI Course Exposure</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="courseChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">AI Familiarity (Duration of Use)</div>
+    <div id="famBars"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 3 – CREATIVITY
+════════════════════════════════════════════════════════════ -->
+<div id="page-creativity" class="page">
+<div class="container">
+
+  <div class="section-title">Creativity Analysis</div>
+  <p class="section-desc">Comparing self-reported creativity scores before and after AI adoption (scale 1–10)</p>
+
+  <div class="grid-4" style="margin-bottom:28px">
+    <div class="stat-card">
+      <div class="stat-val">6.68</div>
+      <div class="stat-label">Avg Creativity (Before AI)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">7.10</div>
+      <div class="stat-label">Avg Creativity (Now)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val amber">56.7%</div>
+      <div class="stat-label">Reported Increase</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val blue">30.0%</div>
+      <div class="stat-label">Reported Decrease</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card span-2">
+      <div class="card-title">Scatter Plot — Creativity Before vs After AI (n=60)</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Each point is one respondent. Points above the diagonal line indicate improved creativity; below indicates decline.</p>
+      <div class="chart-wrap" style="height:320px"><canvas id="scatterCreativity"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <div class="card-title">Distribution of Creativity Change (Before → Now)</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="changeHistChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Hypothesis Tests on Creativity</div>
+      <div class="test-row">
+        <div>
+          <div class="test-name">Paired t-Test (Before vs Now)</div>
+          <div class="test-values">t = −1.2325 &nbsp;|&nbsp; p = 0.2227</div>
+        </div>
+        <span class="badge badge-nosig">Not Significant</span>
+      </div>
+      <div class="test-row">
+        <div>
+          <div class="test-name">Wilcoxon Signed-Rank Test</div>
+          <div class="test-values">W = 554.0 &nbsp;|&nbsp; p = 0.2153</div>
+        </div>
+        <span class="badge badge-nosig">Not Significant</span>
+      </div>
+      <div style="margin-top:16px; padding:14px; background:var(--bg); border-radius:8px; font-size:13px; color:var(--muted)">
+        <strong style="color:var(--text)">Interpretation:</strong> Neither parametric nor non-parametric tests detect a statistically significant shift in creativity scores. The observed +0.42 average gain may reflect noise rather than systematic change, warranting further longitudinal study.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Age Group vs Average Creativity Change (One-Way ANOVA)</div>
+    <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
+      <div style="flex:1;min-width:200px">
+        <div class="chart-wrap" style="height:220px"><canvas id="anovaChart"></canvas></div>
+      </div>
+      <div style="flex:1;min-width:240px">
+        <div class="test-row">
+          <div>
+            <div class="test-name">One-Way ANOVA: Age vs Creativity Change</div>
+            <div class="test-values">F = 1.9624 &nbsp;|&nbsp; p = 0.1301</div>
+          </div>
+          <span class="badge badge-nosig">p = 0.130</span>
+        </div>
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">
+          Age groups show different mean creativity changes (45+ group improved most: +1.60), but differences are not statistically significant at α = 0.05.
+        </div>
+        <table class="tbl" style="margin-top:16px">
+          <tr><th>Age Group</th><th>Mean Δ Creativity</th></tr>
+          <tr><td>18–24</td><td>+0.47</td></tr>
+          <tr><td>25–34</td><td>−1.22</td></tr>
+          <tr><td>35–44</td><td>+0.67</td></tr>
+          <tr><td>45+</td><td>+1.60</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 4 – DEPENDENCY
+════════════════════════════════════════════════════════════ -->
+<div id="page-dependency" class="page">
+<div class="container">
+
+  <div class="section-title">AI Dependency Analysis</div>
+  <p class="section-desc">Measuring AI's influence on creative autonomy and critical thinking</p>
+
+  <div class="grid-3" style="margin-bottom:28px">
+    <div class="stat-card">
+      <div class="stat-val">96.7%</div>
+      <div class="stat-label">Report some dependency</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val amber">1.33 / 2</div>
+      <div class="stat-label">Avg dependency score</div>
+      <div class="stat-sub">0 = none, 1 = slight, 2 = significant</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val blue">ρ = 0.426</div>
+      <div class="stat-label">Usage–Dependency (Spearman)</div>
+      <div class="stat-sub">p = 0.0007 — Significant</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <div class="card-title">Creative Decline Perception</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">"AI has caused a decline in my creative thinking"</p>
+      <div class="chart-wrap" style="height:220px"><canvas id="creativeDeclineChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Critical Thinking Decline Perception</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">"AI has caused a decline in my critical thinking"</p>
+      <div class="chart-wrap" style="height:220px"><canvas id="thinkingDeclineChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <div class="card-title">Regression: Daily AI Usage → Dependency Score</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Slope = 0.174 | Intercept = 0.766 | R² = 0.177</p>
+      <div class="chart-wrap" style="height:220px"><canvas id="regScatter"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Occupation × AI Creative Dependency</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="occDepChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Chi-Square Tests — Independence</div>
+    <div class="test-row">
+      <div>
+        <div class="test-name">Occupation vs AI Creative Dependency</div>
+        <div class="test-values">χ² = 3.470 &nbsp;|&nbsp; df = 6 &nbsp;|&nbsp; p = 0.7479</div>
+      </div>
+      <span class="badge badge-nosig">Not Significant</span>
+    </div>
+    <div class="test-row">
+      <div>
+        <div class="test-name">Gender vs AI Creative Dependency</div>
+        <div class="test-values">χ² = 1.798 &nbsp;|&nbsp; df = 2 &nbsp;|&nbsp; p = 0.4069</div>
+      </div>
+      <span class="badge badge-nosig">Not Significant</span>
+    </div>
+    <div style="margin-top:16px; padding:14px; background:var(--bg); border-radius:8px; font-size:13px; color:var(--muted)">
+      Neither occupation nor gender significantly predicts AI dependency category. This suggests AI dependency is a cross-demographic phenomenon, not limited to any particular professional or gender group.
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 5 – STATISTICS
+════════════════════════════════════════════════════════════ -->
+<div id="page-statistics" class="page">
+<div class="container">
+
+  <div class="section-title">Statistical Analysis Summary</div>
+  <p class="section-desc">All tests computed on raw survey data (n=60) using Python scipy & sklearn</p>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Descriptive Statistics (Survey Scale Variables)</div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Variable</th><th>Mean</th><th>Std Dev</th><th>Min</th><th>Median</th><th>Max</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>AI Use – Documents</td><td>3.58</td><td>1.14</td><td>1</td><td>4.0</td><td>5</td></tr>
+        <tr><td>AI Use – Problem Solving</td><td>3.43</td><td>1.03</td><td>1</td><td>4.0</td><td>5</td></tr>
+        <tr><td>AI Use – Creative Tasks</td><td>3.27</td><td>1.36</td><td>1</td><td>3.0</td><td>5</td></tr>
+        <tr><td>Creativity Before AI</td><td>6.68</td><td>2.04</td><td>2</td><td>7.0</td><td>10</td></tr>
+        <tr><td>Creativity Now</td><td>7.10</td><td>1.93</td><td>2</td><td>7.0</td><td>10</td></tr>
+        <tr><td>Problem Solve Without AI</td><td>3.17</td><td>0.96</td><td>1</td><td>3.0</td><td>5</td></tr>
+        <tr><td>AI Trust</td><td>2.50</td><td>1.26</td><td>1</td><td>2.0</td><td>5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">All Hypothesis Tests</div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Paired t-Test — Creativity Before vs After AI</div>
+        <div class="test-values">t = −1.2325, p = 0.2227</div>
+      </div>
+      <span class="badge badge-nosig">p = 0.2227</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Wilcoxon Signed-Rank — Creativity Before vs After</div>
+        <div class="test-values">W = 554.0, p = 0.2153</div>
+      </div>
+      <span class="badge badge-nosig">p = 0.2153</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Spearman ρ — Daily Usage vs Dependency Score</div>
+        <div class="test-values">ρ = 0.426, p = 0.0007</div>
+      </div>
+      <span class="badge badge-sig">✓ Significant</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Pearson r — AI Usage vs Creativity Change</div>
+        <div class="test-values">r = 0.066, p = 0.6178</div>
+      </div>
+      <span class="badge badge-nosig">p = 0.618</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Pearson r — AI Dependency vs Creativity Change</div>
+        <div class="test-values">r = −0.088, p = 0.5058</div>
+      </div>
+      <span class="badge badge-nosig">p = 0.506</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Pearson r — AI Trust vs Problem Solving Without AI</div>
+        <div class="test-values">r = −0.098, p = 0.4541</div>
+      </div>
+      <span class="badge badge-nosig">p = 0.454</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Chi-Square — Occupation vs AI Creative Dependency</div>
+        <div class="test-values">χ² = 3.470, df = 6, p = 0.7479</div>
+      </div>
+      <span class="badge badge-nosig">p = 0.748</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Chi-Square — Gender vs AI Creative Dependency</div>
+        <div class="test-values">χ² = 1.798, df = 2, p = 0.4069</div>
+      </div>
+      <span class="badge badge-nosig">p = 0.407</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">One-Way ANOVA — Age Group vs Creativity Change</div>
+        <div class="test-values">F = 1.9624, p = 0.1301</div>
+      </div>
+      <span class="badge badge-nosig">p = 0.130</span>
+    </div>
+    <div class="test-row">
+      <div style="flex:2">
+        <div class="test-name">Multiple Linear Regression — Predictors → Creativity Now</div>
+        <div class="test-values">R² = 0.195 (19.5% variance explained)</div>
+      </div>
+      <span class="badge badge-sig">R² = 0.195</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">Multiple Regression Coefficients</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Outcome: Current Creativity Score | Intercept: 4.693</p>
+      <div class="chart-wrap" style="height:220px"><canvas id="coefChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Notable Correlations (|r| ≥ 0.35)</div>
+      <table class="tbl">
+        <thead><tr><th>Variable 1</th><th>Variable 2</th><th>r</th><th>Strength</th></tr></thead>
+        <tbody>
+          <tr><td>AI_Documents</td><td>AI_ProbSolve</td><td>0.387</td><td>Moderate</td></tr>
+          <tr><td>AI_Documents</td><td>AI_Creative</td><td>0.378</td><td>Moderate</td></tr>
+          <tr><td>AI_Documents</td><td>Creative_Before</td><td>0.373</td><td>Moderate</td></tr>
+          <tr><td>AI_Documents</td><td>usage_num</td><td>0.427</td><td>Moderate</td></tr>
+          <tr><td>AI_Documents</td><td>dep_score</td><td>0.421</td><td>Moderate</td></tr>
+          <tr><td>AI_ProbSolve</td><td>dep_score</td><td>0.374</td><td>Moderate</td></tr>
+          <tr><td>AI_Creative</td><td>usage_num</td><td>0.452</td><td>Moderate</td></tr>
+          <tr><td>usage_num</td><td>dep_score</td><td>0.421</td><td>Moderate</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Correlation Heatmap (Selected Variables)</div>
+    <div style="overflow-x:auto">
+      <table class="heatmap" id="heatmapTable"></table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE 6 – DATASET
+════════════════════════════════════════════════════════════ -->
+<div id="page-dataset" class="page">
+<div class="container">
+
+  <div class="section-title">Dataset Overview</div>
+  <p class="section-desc">Survey collected via Microsoft Forms · April 8–11, 2026 · 60 responses</p>
+
+  <div class="grid-4" style="margin-bottom:28px">
+    <div class="stat-card"><div class="stat-val">60</div><div class="stat-label">Total Responses</div></div>
+    <div class="stat-card"><div class="stat-val amber">22</div><div class="stat-label">Survey Variables</div></div>
+    <div class="stat-card"><div class="stat-val blue">0</div><div class="stat-label">Missing Values</div><div class="stat-sub">Complete dataset</div></div>
+    <div class="stat-card"><div class="stat-val">4</div><div class="stat-label">Days Collection</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Variable Dictionary</div>
+    <table class="tbl">
+      <thead>
+        <tr><th>Variable</th><th>Type</th><th>Description</th><th>Scale / Values</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Dail_AVG</td><td>Ordinal</td><td>Daily average AI usage time</td><td>&lt;30min → &gt;4hrs</td></tr>
+        <tr><td>AI_Tools</td><td>Multi-select</td><td>AI tools used (comma-sep)</td><td>ChatGPT, Gemini, Claude…</td></tr>
+        <tr><td>AI_Documents</td><td>Likert</td><td>AI usage for document tasks</td><td>1–5</td></tr>
+        <tr><td>AI_ProbSolve</td><td>Likert</td><td>AI usage for problem solving</td><td>1–5</td></tr>
+        <tr><td>AI_Creative</td><td>Likert</td><td>AI usage for creative tasks</td><td>1–5</td></tr>
+        <tr><td>AI_Familiarity</td><td>Ordinal</td><td>Duration using AI tools</td><td>&lt;6mo → &gt;2yr</td></tr>
+        <tr><td>Creative_Before</td><td>Numeric</td><td>Self-rated creativity before AI</td><td>1–10</td></tr>
+        <tr><td>Creative_Now</td><td>Numeric</td><td>Self-rated creativity now</td><td>1–10</td></tr>
+        <tr><td>ProbSolve_WithoutAI</td><td>Likert</td><td>Confidence solving problems without AI</td><td>1–5</td></tr>
+        <tr><td>AI_CreativeDecline</td><td>Likert</td><td>Perceived creative decline due to AI</td><td>SA → SD</td></tr>
+        <tr><td>AI_ThinkingDecline</td><td>Likert</td><td>Perceived critical thinking decline</td><td>SA → SD</td></tr>
+        <tr><td>AI_Trust</td><td>Numeric</td><td>Trust level in AI outputs</td><td>1–5</td></tr>
+        <tr><td>AI_CreativeDependency</td><td>Ordinal</td><td>Self-reported creative dependency</td><td>None / Slightly / Significantly</td></tr>
+        <tr><td>Age_Group</td><td>Categorical</td><td>Age bracket</td><td>18-24, 25-34, 35-44, 45+</td></tr>
+        <tr><td>Fieal_Study</td><td>Categorical</td><td>Academic/professional field</td><td>Engineering, Business…</td></tr>
+        <tr><td>Occupation</td><td>Categorical</td><td>Current role</td><td>Student / Professional…</td></tr>
+        <tr><td>Gender</td><td>Binary</td><td>Gender identity</td><td>Male / Female</td></tr>
+        <tr><td>AI_Course</td><td>Categorical</td><td>Formal AI education</td><td>Yes / No / Currently</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Response Timeline</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="timelineChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Survey Highlights</div>
+      <div class="finding"><div class="finding-icon fi-green">↗</div><div>88.3% are aged 18–24 or 25–34 — primarily young adults and students.</div></div>
+      <div class="finding"><div class="finding-icon fi-amber">⚙</div><div>88.3% are from Engineering / Technology fields — a tech-savvy cohort.</div></div>
+      <div class="finding"><div class="finding-icon fi-blue">♂</div><div>76.7% male, 23.3% female respondents.</div></div>
+      <div class="finding"><div class="finding-icon fi-green">✓</div><div>43.3% have completed a formal AI course; 5% are currently enrolled.</div></div>
+      <div class="finding"><div class="finding-icon fi-amber">⏱</div><div>55% use AI tools for 1–4 hours per day; 21.7% for more than 4 hours.</div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ════ FOOTER ════ -->
+<footer style="background:var(--surface);border-top:1px solid var(--border);padding:24px 40px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted)">
+  AI Dependency &amp; Human Creativity Research · Om Parekh (E031) · Madhav Mehta (E057) · Aarav Shah (E056) · NMIMS 2026
+</footer>
+
+<script>
+// ═══ DATA (computed by analysis.py) ════════════════════════════════════════
+const DATA = {
+  tools: {ChatGPT:47, Gemini:47, Claude:36, Perplexity:9, Copilot:6, Midjourney:1},
+  daily_usage: {"Less than 30 min":7,"30 min – 1 hr":11,"1 – 2 hrs":14,"2 – 4 hrs":15,"More than 4 hrs":13},
+  age:    {"18-24":38,"25-34":9,"35-44":3,"45+":10},
+  gender: {Male:46, Female:14},
+  occ:    {Student:30, "Working professional":28, Freelancer:1, Other:1},
+  field:  {"Engineering / Technology":53,"Business / Management":6,"Science / Research":1},
+  ai_course: {No:31, Yes:26, "Currently doing one":3},
+  familiarity: {"Less than 6 months":7,"6–12 months":16,"1–2 years":15,"More than 2 years":22},
+  dependency: {"Yes, slightly":36,"Yes, significantly":22,"No change":2},
+  creative_decline: {"Agree":24,"Neutral":18,"Disagree":8,"Strongly disagree":6,"Strongly agree":4},
+  thinking_decline: {"Agree":26,"Neutral":18,"Disagree":6,"Strongly agree":5,"Strongly disagree":5},
+  scatter: [{id:1,before:9,after:7},{id:2,before:9,after:7},{id:3,before:3,after:7},{id:4,before:5,after:7},{id:5,before:8,after:5},{id:6,before:9,after:5},{id:7,before:6,after:9},{id:8,before:8,after:5},{id:9,before:5,after:8},{id:10,before:8,after:5},{id:11,before:6,after:5},{id:12,before:6,after:9},{id:13,before:6,after:9},{id:14,before:8,after:8},{id:15,before:7,after:7},{id:16,before:10,after:10},{id:17,before:4,after:7},{id:18,before:7,after:8},{id:19,before:8,after:4},{id:20,before:3,after:4},{id:21,before:4,after:4},{id:22,before:4,after:7},{id:23,before:8,after:9},{id:24,before:8,after:5},{id:25,before:10,after:7},{id:26,before:5,after:7},{id:27,before:7,after:8},{id:28,before:4,after:7},{id:29,before:7,after:10},{id:30,before:7,after:5},{id:31,before:7,after:8},{id:32,before:6,after:8},{id:33,before:10,after:10},{id:34,before:3,after:4},{id:35,before:6,after:7},{id:36,before:3,after:8},{id:37,before:6,after:9},{id:38,before:7,after:10},{id:39,before:7,after:9},{id:40,before:9,after:8},{id:41,before:9,after:9},{id:42,before:2,after:6},{id:43,before:6,after:7},{id:44,before:6,after:8},{id:45,before:8,after:9},{id:46,before:8,after:8},{id:47,before:8,after:6},{id:48,before:10,after:4},{id:49,before:10,after:6},{id:50,before:7,after:8},{id:51,before:4,after:10},{id:52,before:6,after:8},{id:53,before:8,after:2},{id:54,before:6,after:8},{id:55,before:3,after:3},{id:56,before:7,after:5},{id:57,before:8,after:9},{id:58,before:8,after:7},{id:59,before:7,after:8},{id:60,before:7,after:9}],
+  reg_scatter: [{x:5,y:1},{x:2,y:1},{x:4,y:2},{x:4,y:1},{x:4,y:2},{x:2,y:1},{x:4,y:1},{x:5,y:2},{x:3,y:1},{x:4,y:2},{x:3,y:2},{x:4,y:1},{x:4,y:1},{x:1,y:1},{x:2,y:1},{x:2,y:0},{x:2,y:1},{x:5,y:2},{x:1,y:2},{x:2,y:1},{x:4,y:1},{x:3,y:2},{x:3,y:1},{x:3,y:1},{x:2,y:1},{x:3,y:2},{x:1,y:2},{x:1,y:1},{x:5,y:1},{x:3,y:1},{x:5,y:1},{x:2,y:1},{x:5,y:2},{x:1,y:0},{x:2,y:2},{x:3,y:1},{x:5,y:2},{x:5,y:2},{x:5,y:2},{x:2,y:1},{x:4,y:2},{x:3,y:1},{x:4,y:2},{x:4,y:1},{x:3,y:1},{x:4,y:1},{x:3,y:1},{x:5,y:2},{x:4,y:1},{x:1,y:1},{x:5,y:2},{x:2,y:1},{x:4,y:2},{x:3,y:1},{x:1,y:1},{x:3,y:1},{x:5,y:1},{x:4,y:2},{x:3,y:1},{x:5,y:2}],
+  occ_dep: {
+    Student: {"Yes, slightly":20,"Yes, significantly":9,"No change":1},
+    "Working professional": {"Yes, slightly":15,"Yes, significantly":12,"No change":1},
+    Freelancer: {"Yes, slightly":1},
+    Other: {"Yes, significantly":1}
+  },
+  corr: {
+    AI_Documents:{AI_Documents:1.0,AI_ProbSolve:0.387,AI_Creative:0.378,Creative_Before:0.373,Creative_Now:0.12,ProbSolve_WithoutAI:-0.137,AI_Trust:0.243,usage_num:0.427,dep_score:0.421},
+    AI_ProbSolve:{AI_Documents:0.387,AI_ProbSolve:1.0,AI_Creative:0.386,Creative_Before:0.179,Creative_Now:0.31,ProbSolve_WithoutAI:-0.108,AI_Trust:0.105,usage_num:0.339,dep_score:0.374},
+    AI_Creative:{AI_Documents:0.378,AI_ProbSolve:0.386,AI_Creative:1.0,Creative_Before:0.037,Creative_Now:0.376,ProbSolve_WithoutAI:0.147,AI_Trust:-0.049,usage_num:0.452,dep_score:0.245},
+    Creative_Before:{AI_Documents:0.373,AI_ProbSolve:0.179,AI_Creative:0.037,Creative_Before:1.0,Creative_Now:0.129,ProbSolve_WithoutAI:0.027,AI_Trust:0.07,usage_num:0.184,dep_score:0.082},
+    Creative_Now:{AI_Documents:0.12,AI_ProbSolve:0.31,AI_Creative:0.376,Creative_Before:0.129,Creative_Now:1.0,ProbSolve_WithoutAI:0.247,AI_Trust:-0.084,usage_num:0.284,dep_score:-0.032},
+    ProbSolve_WithoutAI:{AI_Documents:-0.137,AI_ProbSolve:-0.108,AI_Creative:0.147,Creative_Before:0.027,Creative_Now:0.247,ProbSolve_WithoutAI:1.0,AI_Trust:-0.098,usage_num:0.058,dep_score:-0.141},
+    AI_Trust:{AI_Documents:0.243,AI_ProbSolve:0.105,AI_Creative:-0.049,Creative_Before:0.07,Creative_Now:-0.084,ProbSolve_WithoutAI:-0.098,AI_Trust:1.0,usage_num:-0.216,dep_score:0.025},
+    usage_num:{AI_Documents:0.427,AI_ProbSolve:0.339,AI_Creative:0.452,Creative_Before:0.184,Creative_Now:0.284,ProbSolve_WithoutAI:0.058,AI_Trust:-0.216,usage_num:1.0,dep_score:0.421},
+    dep_score:{AI_Documents:0.421,AI_ProbSolve:0.374,AI_Creative:0.245,Creative_Before:0.082,Creative_Now:-0.032,ProbSolve_WithoutAI:-0.141,AI_Trust:0.025,usage_num:0.421,dep_score:1.0}
+  }
+};
+
+// ═══ PALETTE ═══════════════════════════════════════════════════════════════
+const GREEN  = '#2d5a3d';
+const AMBER  = '#c17d3c';
+const BLUE   = '#3b4e7a';
+const TEAL   = '#3d7a74';
+const SAGE   = '#7a9e7e';
+const PALE   = ['#e8f0ea','#fdf5eb','#edf0f9','#f0f7f4','#f9f0e8'];
+
+function mkColors(n) {
+  const cols = [GREEN,AMBER,BLUE,TEAL,SAGE,'#8a7a5c','#c05a5a'];
+  return Array.from({length:n}, (_,i) => cols[i%cols.length]);
+}
+
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#6b6560';
+
+// ─── Tool Popularity ───────────────────────────────────────────────────────
+new Chart(document.getElementById('toolChart'), {
+  type: 'bar',
+  data: {
+    labels: Object.keys(DATA.tools),
+    datasets: [{
+      data: Object.values(DATA.tools),
+      backgroundColor: mkColors(6),
+      borderWidth: 0, borderRadius: 5
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      y:{grid:{color:'#f0ece6'}, ticks:{stepSize:10}},
+      x:{grid:{display:false}}
+    }
+  }
+});
+
+// ─── Daily Usage ───────────────────────────────────────────────────────────
+new Chart(document.getElementById('usageChart'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(DATA.daily_usage),
+    datasets:[{data: Object.values(DATA.daily_usage), backgroundColor: mkColors(5), borderWidth:2, borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:12}}}}
+});
+
+// ─── Before/After Bar ─────────────────────────────────────────────────────
+new Chart(document.getElementById('beforeAfterChart'), {
+  type:'bar',
+  data:{
+    labels:['Before AI','After AI'],
+    datasets:[{
+      data:[6.68,7.10],
+      backgroundColor:[BLUE, GREEN],
+      borderWidth:0,borderRadius:8
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      y:{min:0,max:10,grid:{color:'#f0ece6'},title:{display:true,text:'Avg Creativity Score (1–10)'}},
+      x:{grid:{display:false}}
+    }
+  }
+});
+
+// ─── Dependency Donut ─────────────────────────────────────────────────────
+new Chart(document.getElementById('depDonut'),{
+  type:'doughnut',
+  data:{
+    labels:Object.keys(DATA.dependency),
+    datasets:[{data:Object.values(DATA.dependency),backgroundColor:[AMBER,GREEN,BLUE],borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}}}
+});
+
+// ─── Age Chart ────────────────────────────────────────────────────────────
+new Chart(document.getElementById('ageChart'),{
+  type:'pie',
+  data:{
+    labels:Object.keys(DATA.age),
+    datasets:[{data:Object.values(DATA.age),backgroundColor:mkColors(4),borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}}}
+});
+
+// ─── Gender Chart ─────────────────────────────────────────────────────────
+new Chart(document.getElementById('genderChart'),{
+  type:'doughnut',
+  data:{
+    labels:Object.keys(DATA.gender),
+    datasets:[{data:Object.values(DATA.gender),backgroundColor:[BLUE, AMBER],borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}}}
+});
+
+// ─── Occupation ───────────────────────────────────────────────────────────
+new Chart(document.getElementById('occChart'),{
+  type:'pie',
+  data:{
+    labels:Object.keys(DATA.occ),
+    datasets:[{data:Object.values(DATA.occ),backgroundColor:mkColors(4),borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}}}
+});
+
+// ─── Field Bars ───────────────────────────────────────────────────────────
+const fieldDiv = document.getElementById('fieldBars');
+const fieldTotal = Object.values(DATA.field).reduce((a,b)=>a+b,0);
+Object.entries(DATA.field).forEach(([k,v])=>{
+  const pct = Math.round(v/fieldTotal*100);
+  fieldDiv.innerHTML += `<div class="bar-row">
+    <div class="bar-label">${k}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${GREEN}"></div></div>
+    <div class="bar-val">${v}</div>
+  </div>`;
+});
+
+// ─── AI Course ────────────────────────────────────────────────────────────
+new Chart(document.getElementById('courseChart'),{
+  type:'doughnut',
+  data:{
+    labels:Object.keys(DATA.ai_course),
+    datasets:[{data:Object.values(DATA.ai_course),backgroundColor:[BLUE,GREEN,AMBER],borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}}}
+});
+
+// ─── Familiarity Bars ─────────────────────────────────────────────────────
+const famDiv = document.getElementById('famBars');
+const famTotal = Object.values(DATA.familiarity).reduce((a,b)=>a+b,0);
+Object.entries(DATA.familiarity).forEach(([k,v])=>{
+  const pct = Math.round(v/famTotal*100);
+  famDiv.innerHTML += `<div class="bar-row">
+    <div class="bar-label">${k}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${TEAL}"></div></div>
+    <div class="bar-val">${v}</div>
+  </div>`;
+});
+
+// ─── Creativity Scatter ───────────────────────────────────────────────────
+new Chart(document.getElementById('scatterCreativity'),{
+  type:'scatter',
+  data:{
+    datasets:[
+      {
+        label:'Respondents',
+        data: DATA.scatter.map(d=>({x:d.before,y:d.after})),
+        backgroundColor: 'rgba(45,90,61,0.55)',
+        pointRadius: 6, pointHoverRadius: 8
+      },
+      {
+        label:'No Change (diagonal)',
+        data:[{x:1,y:1},{x:10,y:10}],
+        type:'line',
+        borderColor:'rgba(193,125,60,0.5)',
+        borderDash:[6,4], borderWidth:2,
+        pointRadius:0, fill:false
+      }
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    scales:{
+      x:{min:0,max:11,title:{display:true,text:'Creativity Before AI'},grid:{color:'#f0ece6'}},
+      y:{min:0,max:11,title:{display:true,text:'Creativity Now'},grid:{color:'#f0ece6'}}
+    },
+    plugins:{legend:{display:true}}
+  }
+});
+
+// ─── Creativity Change Histogram ──────────────────────────────────────────
+const changes = DATA.scatter.map(d=>d.after - d.before);
+const bins = {};
+changes.forEach(c=>{
+  const k = c < -3 ? '≤-4' : c === -3 ? '-3' : c === -2 ? '-2' : c === -1 ? '-1' : c === 0 ? '0' : c === 1 ? '+1' : c === 2 ? '+2' : c === 3 ? '+3' : '≥+4';
+  bins[k] = (bins[k]||0)+1;
+});
+const histOrder = ['≤-4','-3','-2','-1','0','+1','+2','+3','≥+4'];
+new Chart(document.getElementById('changeHistChart'),{
+  type:'bar',
+  data:{
+    labels: histOrder,
+    datasets:[{
+      label:'Respondents',
+      data: histOrder.map(k=>bins[k]||0),
+      backgroundColor: histOrder.map(k=>{
+        const n = parseInt(k); return n > 0 ? 'rgba(45,90,61,0.8)' : n < 0 ? 'rgba(193,125,60,0.8)' : 'rgba(59,78,122,0.8)';
+      }),
+      borderWidth:0, borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      y:{title:{display:true,text:'Count'},grid:{color:'#f0ece6'}},
+      x:{title:{display:true,text:'Creativity Change (After − Before)'},grid:{display:false}}
+    }
+  }
+});
+
+// ─── ANOVA Bar ────────────────────────────────────────────────────────────
+new Chart(document.getElementById('anovaChart'),{
+  type:'bar',
+  data:{
+    labels:['18–24','25–34','35–44','45+'],
+    datasets:[{
+      label:'Mean Creativity Change',
+      data:[0.47,-1.22,0.67,1.60],
+      backgroundColor:['rgba(45,90,61,0.8)','rgba(193,125,60,0.8)','rgba(59,78,122,0.8)','rgba(61,122,116,0.8)'],
+      borderWidth:0, borderRadius:5
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      y:{title:{display:true,text:'Avg Δ Creativity'},grid:{color:'#f0ece6'}},
+      x:{grid:{display:false}}
+    }
+  }
+});
+
+// ─── Creative Decline ─────────────────────────────────────────────────────
+const decOrder = ['Strongly agree','Agree','Neutral','Disagree','Strongly disagree'];
+new Chart(document.getElementById('creativeDeclineChart'),{
+  type:'bar',
+  data:{
+    labels: decOrder,
+    datasets:[{
+      data: decOrder.map(k=>DATA.creative_decline[k]||0),
+      backgroundColor: mkColors(5), borderWidth:0, borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{y:{grid:{color:'#f0ece6'}},x:{grid:{display:false},ticks:{font:{size:10}}}}
+  }
+});
+
+// ─── Thinking Decline ─────────────────────────────────────────────────────
+new Chart(document.getElementById('thinkingDeclineChart'),{
+  type:'bar',
+  data:{
+    labels: decOrder,
+    datasets:[{
+      data: decOrder.map(k=>DATA.thinking_decline[k]||0),
+      backgroundColor: mkColors(5), borderWidth:0, borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{y:{grid:{color:'#f0ece6'}},x:{grid:{display:false},ticks:{font:{size:10}}}}
+  }
+});
+
+// ─── Regression Scatter ───────────────────────────────────────────────────
+const xLabels = {1:'<30min',2:'30m-1h',3:'1-2h',4:'2-4h',5:'>4h'};
+// Add jitter
+const reg_pts = DATA.reg_scatter.map(d=>({x: d.x+(Math.random()-0.5)*0.3, y: d.y+(Math.random()-0.5)*0.15}));
+// Regression line points
+const regLine = [1,2,3,4,5].map(x=>({x, y: 0.766 + 0.1737*x}));
+
+new Chart(document.getElementById('regScatter'),{
+  type:'scatter',
+  data:{
+    datasets:[
+      {label:'Respondents', data:reg_pts, backgroundColor:'rgba(59,78,122,0.6)', pointRadius:5},
+      {label:'Regression Line', data:regLine, type:'line', borderColor:AMBER, borderWidth:2, pointRadius:0, fill:false}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    scales:{
+      x:{min:0.5,max:5.5,title:{display:true,text:'Daily AI Usage (1–5)'},grid:{color:'#f0ece6'},
+         ticks:{callback:v=>xLabels[Math.round(v)]||''}},
+      y:{min:-0.3,max:2.3,title:{display:true,text:'Dependency Score'},grid:{color:'#f0ece6'},
+         ticks:{callback:v=>['None','Slightly','Significantly'][v]||v}}
+    },
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ─── Occupation × Dependency ──────────────────────────────────────────────
+const depCats = ['Yes, slightly','Yes, significantly','No change'];
+const occs = ['Student','Working professional'];
+new Chart(document.getElementById('occDepChart'),{
+  type:'bar',
+  data:{
+    labels: occs,
+    datasets: depCats.map((cat,i)=>({
+      label: cat,
+      data: occs.map(o=>DATA.occ_dep[o]?.[cat]||0),
+      backgroundColor: [AMBER, GREEN, BLUE][i],
+      borderWidth:0, borderRadius:4
+    }))
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:'#f0ece6'}}}
+  }
+});
+
+// ─── Regression Coefficients ──────────────────────────────────────────────
+const coefs = {
+  'Daily Usage':0.1865,'AI Documents':-0.1879,
+  'AI Problem Solve':0.3855,'AI Creative Use':0.3952,'AI Trust':-0.0574
+};
+new Chart(document.getElementById('coefChart'),{
+  type:'bar',
+  data:{
+    labels: Object.keys(coefs),
+    datasets:[{
+      label:'Coefficient',
+      data: Object.values(coefs),
+      backgroundColor: Object.values(coefs).map(v=>v>=0?'rgba(45,90,61,0.8)':'rgba(193,125,60,0.8)'),
+      borderWidth:0, borderRadius:5
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{title:{display:true,text:'Coefficient Value'},grid:{color:'#f0ece6'}},
+      y:{grid:{display:false}}
+    }
+  }
+});
+
+// ─── Correlation Heatmap ──────────────────────────────────────────────────
+const vars = Object.keys(DATA.corr);
+const shortName = v=>({AI_Documents:'AI_Docs',AI_ProbSolve:'AI_PS',AI_Creative:'AI_Creat',
+  Creative_Before:'Creat_B',Creative_Now:'Creat_N',ProbSolve_WithoutAI:'PS_NoAI',
+  AI_Trust:'Trust',usage_num:'Usage',dep_score:'Dep'}[v]||v);
+
+function corrColor(v){
+  if(v >= 0.6) return '#2d5a3d';
+  if(v >= 0.4) return '#5a8e6a';
+  if(v >= 0.2) return '#a8cdb0';
+  if(v > -0.2) return '#f5f5f5';
+  if(v > -0.4) return '#f4cfa8';
+  if(v > -0.6) return '#d98a4a';
+  return '#a0521a';
+}
+function textColor(v){ return Math.abs(v)>0.4?'#fff':'#333'; }
+
+const tbl = document.getElementById('heatmapTable');
+let html = '<tr><th></th>'+vars.map(v=>`<th>${shortName(v)}</th>`).join('')+'</tr>';
+vars.forEach(v1=>{
+  html += `<tr><th>${shortName(v1)}</th>`;
+  vars.forEach(v2=>{
+    const val = DATA.corr[v1][v2];
+    html += `<td style="background:${corrColor(val)};color:${textColor(val)};font-weight:${Math.abs(val)>=0.35?600:400}">${val.toFixed(2)}</td>`;
+  });
+  html += '</tr>';
+});
+tbl.innerHTML = html;
+
+// ─── Timeline Chart ───────────────────────────────────────────────────────
+new Chart(document.getElementById('timelineChart'),{
+  type:'bar',
+  data:{
+    labels:['Apr 8','Apr 9','Apr 10','Apr 11'],
+    datasets:[{
+      label:'Responses',
+      data:[20,13,21,6],
+      backgroundColor:[GREEN,AMBER,BLUE,TEAL],
+      borderWidth:0, borderRadius:5
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{y:{grid:{color:'#f0ece6'}},x:{grid:{display:false}}}
+  }
+});
+
+// ═══ PAGE NAVIGATION ════════════════════════════════════════════════════════
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:document.querySelector('.hero').offsetHeight+54, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
